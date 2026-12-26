@@ -4,6 +4,7 @@ use std::ops::{Index, IndexMut};
 use crate::index::Idx;
 use crate::index::col::Col;
 use crate::index::row::Row;
+use crate::player::Player;
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct Grid<T: Default + Copy> {
@@ -13,6 +14,30 @@ pub struct Grid<T: Default + Copy> {
 impl<T: Default + Copy> Grid<T> {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    pub fn check_lines(&self, owner: impl Fn(T) -> Option<Player>) -> Option<Player> {
+        const LINES: [[(usize, usize); 3]; 8] = [
+            [(0, 0), (0, 1), (0, 2)],
+            [(1, 0), (1, 1), (1, 2)],
+            [(2, 0), (2, 1), (2, 2)],
+            [(0, 0), (1, 0), (2, 0)],
+            [(0, 1), (1, 1), (2, 1)],
+            [(0, 2), (1, 2), (2, 2)],
+            [(0, 0), (1, 1), (2, 2)],
+            [(0, 2), (1, 1), (2, 0)],
+        ];
+
+        for line in LINES {
+            let owners = line.map(|(row, col)| owner(self.data[row][col]));
+            if let [Some(p0), Some(p1), Some(p2)] = owners {
+                if p0 == p1 && p1 == p2 {
+                    return Some(p0);
+                }
+            }
+        }
+
+        None
     }
 }
 
