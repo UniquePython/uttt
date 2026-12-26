@@ -13,6 +13,20 @@ pub struct Idx {
 }
 
 impl Idx {
+    pub const ALL: [Self; Row::MAX.value() * Col::MAX.value()] = [
+        Idx::new(Row::One, Col::One),
+        Idx::new(Row::One, Col::Two),
+        Idx::new(Row::One, Col::Three),
+        Idx::new(Row::Two, Col::One),
+        Idx::new(Row::Two, Col::Two),
+        Idx::new(Row::Two, Col::Three),
+        Idx::new(Row::Three, Col::One),
+        Idx::new(Row::Three, Col::Two),
+        Idx::new(Row::Three, Col::Three),
+    ];
+}
+
+impl Idx {
     pub const fn new(row: Row, col: Col) -> Self {
         Self { row, col }
     }

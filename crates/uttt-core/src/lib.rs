@@ -1,3 +1,4 @@
+mod gamestate;
 mod grid;
 mod index;
 mod local;
