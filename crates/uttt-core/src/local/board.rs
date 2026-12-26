@@ -2,10 +2,26 @@ use std::ops::{Index, IndexMut};
 
 use crate::grid::Grid;
 use crate::index::Idx;
+use crate::local::status::BoardStatus;
 use crate::player::Player;
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct LocalBoard(Grid<Option<Player>>);
+
+impl LocalBoard {
+    pub fn status(self) -> BoardStatus {
+        match self.0.check_lines(|cell| cell) {
+            Some(player) => BoardStatus::Won(player),
+            None => {
+                if self.into_iter().all(|cell| cell.is_some()) {
+                    BoardStatus::Drawn
+                } else {
+                    BoardStatus::InProgress
+                }
+            }
+        }
+    }
+}
 
 impl<I: Into<Idx>> Index<I> for LocalBoard {
     type Output = Option<Player>;
