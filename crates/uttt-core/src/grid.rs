@@ -5,7 +5,7 @@ use crate::index::Idx;
 use crate::index::col::Col;
 use crate::index::row::Row;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct Grid<T: Default + Copy> {
     data: [[T; Col::MAX.value()]; Row::MAX.value()],
 }
@@ -13,14 +13,6 @@ pub struct Grid<T: Default + Copy> {
 impl<T: Default + Copy> Grid<T> {
     pub fn new() -> Self {
         Self::default()
-    }
-}
-
-impl<T: Default + Copy> Default for Grid<T> {
-    fn default() -> Self {
-        Self {
-            data: [[T::default(); Col::MAX.value()]; Row::MAX.value()],
-        }
     }
 }
 
